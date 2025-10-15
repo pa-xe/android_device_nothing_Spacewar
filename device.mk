@@ -31,6 +31,7 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/nothing \
     hardware/google/interfaces \
     hardware/google/pixel \
+    hardware/qcom-caf/bootctrl \
     hardware/qcom-caf/common/libqti-perfd-client \
     hardware/lineage/interfaces/power-libperfmgr \
     vendor/qcom/opensource/usb/etc
@@ -53,6 +54,9 @@ AB_OTA_POSTINSTALL_CONFIG += \
 PRODUCT_PACKAGES += \
     checkpoint_gc \
     otapreopt_script
+
+# Board
+TARGET_BOARD_PLATFORM := lahaina
 
 # Boot animation
 TARGET_SCREEN_HEIGHT := 2400
@@ -285,6 +289,7 @@ PRODUCT_PACKAGES += \
 $(call inherit-product, hardware/nothing/nt-fwk/nt-fwk.mk)
 
 # Power
+TARGET_PROVIDES_POWERHAL := true
 PRODUCT_PACKAGES += \
     android.hardware.power-service.lineage-libperfmgr \
     libqti-perfd-client
@@ -338,9 +343,6 @@ PRODUCT_PACKAGES += \
     qti-telephony-utils-prd \
     qti_telephony_utils.xml \
     qti_telephony_utils_prd.xml \
-    telephony-ext
-
-PRODUCT_BOOT_JARS += \
     telephony-ext
 
 # Update engine
