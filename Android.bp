@@ -7,8 +7,6 @@
 soong_namespace {
     imports: [
         "hardware/nothing",
-        "hardware/google/interfaces",
-        "hardware/google/pixel",
         "vendor/nothing/Spacewar",
     ],
 }
@@ -19,3 +17,11 @@ install_symlink {
     installed_location: "firmware/wlan/qca_cld/WCNSS_qcom_cfg.ini",
     symlink_target: "/vendor/etc/wifi/qca6750/WCNSS_qcom_cfg.ini",
 }
+
+prebuilt_hidl_interfaces {
+    name: "hidl_SensorExtension_interface",
+    interfaces: [
+        "vendor.noth.hardware.sensor.sensor_extension@1.0::ISensorExtension",
+    ],
+}
+
